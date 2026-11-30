@@ -1,6 +1,7 @@
 .git
 .gitignore
 .github
+docs
 plans
 tests
 docker
