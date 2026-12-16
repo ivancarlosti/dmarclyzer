@@ -148,7 +148,7 @@ dmarclyzer/
 │   ├── seed_demo_data.py        # Deterministic synthetic demo data
 │   ├── generate_screenshots.py  # Docker + Streamlit + Playwright capture
 │   └── requirements-screenshots.txt
-├── Dockerfile                   # Python 3.11-slim image (non-root)
+├── Dockerfile                   # Python 3.15-slim image (non-root)
 ├── requirements.txt             # Python dependencies (pinned)
 ├── LICENSE                      # MIT License
 └── README.md                    # This file
@@ -432,7 +432,7 @@ server {
 
 | Component | Technology |
 |-----------|-----------|
-| Runtime | Python 3.11 |
+| Runtime | Python 3.15 |
 | Dashboard | Streamlit 1.66 |
 | Charts | Plotly 5.24 |
 | Database | MariaDB (external, user-provided) |

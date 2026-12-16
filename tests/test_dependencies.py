@@ -5,8 +5,9 @@ third-party dependencies are installed.
 
 ``pip-audit --no-deps`` audits exactly what ``requirements.txt`` pins, so
 anything that ships in the image has to appear there explicitly — including
-the security-critical transitive packages (``pillow`` via streamlit,
-``certifi`` via requests). These tests keep that invariant from being lost.
+the security-critical transitive packages (``anyio``, ``h11``, ``pillow`` via
+streamlit, ``idna`` and ``certifi`` via requests). These tests keep that
+invariant from being lost.
 """
 
 import os
@@ -25,6 +26,12 @@ _PIN_RE = re.compile(
 
 # Packages whose drift is a critical finding, with the first patched release.
 _MINIMUM_VERSIONS = {
+    # CVE-2026-64847 / CVE-2026-63374 (fixed in 4.14.2).
+    "anyio": (4, 14, 2),
+    # CVE-2025-43859: malformed chunked-encoding bodies accepted (0.16.0).
+    "h11": (0, 16, 0),
+    # CVE-2026-45409 (fixed in 3.15).
+    "idna": (3, 15, 0),
     # GHSA-5x8w-8jj5-q52h (FlashPix heap overflow -> code execution) plus 40
     # other advisories affect every release before 13.0.0.
     "pillow": (13, 0, 0),
@@ -35,7 +42,7 @@ _MINIMUM_VERSIONS = {
     "streamlit": (1, 66, 1),
 }
 
-# ``streamlit==1.66.1`` requires ``pillow<14``: a newer pillow would make the
+# ``streamlit==1.68.0`` requires ``pillow<14``: a newer pillow would make the
 # image uninstallable, so the upper bound is asserted as well.
 _PILLOW_UPPER_BOUND = (14,)
 
@@ -86,7 +93,7 @@ class RequirementPinTests(unittest.TestCase):
         self.assertEqual(self.duplicates, [])
 
     def test_security_critical_transitive_packages_are_pinned(self):
-        for name in ("pillow", "certifi"):
+        for name in ("anyio", "h11", "idna", "pillow", "certifi"):
             with self.subTest(package=name):
                 self.assertIn(
                     name,
@@ -111,7 +118,7 @@ class RequirementPinTests(unittest.TestCase):
         self.assertLess(
             _version_key(self.pins["pillow"]),
             _PILLOW_UPPER_BOUND,
-            "streamlit 1.66.1 requires pillow<14",
+            "streamlit 1.68.0 requires pillow<14",
         )
 
 

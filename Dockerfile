@@ -1,4 +1,4 @@
-FROM python:3.11-slim-bookworm
+FROM python:3.15-slim-trixie
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -16,7 +16,7 @@ RUN groupadd --gid 10001 app \
 
 # Keep pip (and the certifi copy it vendors) current: the build is the only
 # place pip runs, and an old vendored CA bundle would still trust revoked CAs.
-RUN python -m pip install --no-cache-dir --upgrade "pip==26.2.1"
+RUN python -m pip install --no-cache-dir --upgrade "pip==26.3.1"
 
 # Install python dependencies early to cache them
 COPY requirements.txt .

@@ -32,7 +32,7 @@ All captures use a 1600 × 1000 viewport at device scale factor 1.
 
 ### Prerequisites
 
-- Python 3.11 or newer
+- Python 3.15 or newer
 - Docker with a reachable daemon (the script starts a disposable
   `mariadb:11.4` container)
 - Google Chrome or Chromium, **or** a Playwright-managed Chromium build
